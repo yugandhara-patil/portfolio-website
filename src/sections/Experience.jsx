@@ -1,212 +1,319 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Briefcase, Calendar, ChevronDown, ChevronUp, MapPin, GraduationCap } from 'lucide-react';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { GraduationCap, Briefcase, Calendar, MapPin, Award, CheckCircle2 } from 'lucide-react';
 
-const experiences = [
+const educationData = [
   {
-    id: 2, type: 'work', role: 'AI/ML Intern', company: 'TechnoKraft Training and Solutions Pvt. Ltd.',
-    duration: '45 Days Internship', location: 'Nashik, India',
-    summary: 'Worked on data preprocessing and building basic machine learning model architectures.',
-    details: [
-      'Learned fundamental AI/ML concepts and performed Exploratory Data Analysis (EDA) on datasets.',
-      'Developed data preprocessing pipelines for training machine learning algorithms.',
+    institution: "Pune Vidyarthi Griha's College of Engineering, Nashik",
+    degree: 'B.E. Artificial Intelligence and Data Science',
+    duration: '2024–2027',
+    score: 'SGPA: 8.87',
+    location: 'Nashik, Maharashtra',
+    description: 'Pursuing undergraduate degree in AI & Data Science with coursework in Machine Learning, System Architecture, Algorithms, and Distributed Systems.',
+  },
+  {
+    institution: 'K. K. Wagh Polytechnic, Nashik',
+    degree: 'Diploma in Artificial Intelligence and Machine Learning',
+    duration: '2021–2024',
+    score: 'Score: 86%',
+    location: 'Nashik, Maharashtra',
+    description: 'Completed 3-year technical diploma focusing on core Python, database systems, statistical data analysis, and fundamental AI model development.',
+  },
+  {
+    institution: 'Gems English Medium School, Nashik',
+    degree: 'SSC (10th)',
+    duration: '2021',
+    score: 'Score: 91%',
+    location: 'Nashik, Maharashtra',
+    description: 'Completed secondary school certificate with high academic distinction, demonstrating strong foundations in science and mathematics.',
+  },
+];
+
+const experienceData = [
+  {
+    role: 'AI/ML Intern',
+    company: 'Technokraft Pvt. Ltd.',
+    duration: 'January 2026',
+    location: 'Nashik, India',
+    responsibilities: [
+      'Data preprocessing, model development, testing and implementation.',
+      'Developed Power BI dashboards to visualise data and track key metrics.',
+      'Supported AI/ML and data-driven projects.',
     ],
   },
   {
-    id: 3, type: 'work', role: 'AI/ML Virtual Intern 6.0', company: 'Virtual Internship Program',
-    duration: '2 Months', location: 'Remote',
+    role: 'AI/ML Virtual Intern 6.0',
+    company: 'Virtual Internship Program',
+    duration: '2 Months',
+    location: 'Remote',
     summary: 'Completed virtual internship working on real-world projects such as AI Knowledge Graph Builders.',
-    details: [
+    responsibilities: [
       'Gained hands-on experience in complex data processing and practical model implementation.',
       'Created backend pipelines to map entities for automated knowledge graph generation.',
     ],
   },
-  {
-    id: 4, type: 'education', role: 'Bachelor of Engineering (BE) - AI & Data Science', company: "PVG's College of Engineering",
-    duration: '2026 - Present', location: 'Nashik, India',
-    summary: 'Currently pursuing Bachelor of Engineering in Artificial Intelligence & Data Science.',
-    details: [
-      'SGPA: 9.2 (5th sem) | 8.45 (4th sem) | 8.41 (3rd sem)',
-      'Focusing on machine learning algorithms, database management, and system design.',
-    ],
-  },
-  {
-    id: 5, type: 'education', role: 'Diploma in Artificial Intelligence & Machine Learning', company: 'K.K.Wagh Polytechnic',
-    duration: '2021 - 2024', location: 'Nashik, India',
-    summary: 'Completed 3-year specialized diploma in AI & ML with a score of 86%.',
-    details: ['Gained core concepts in Python programming, SQL databases, and elementary AI/ML models.'],
-  },
-  {
-    id: 6, type: 'education', role: '10th SSC', company: 'Gems English Medium School',
-    duration: 'Completed in 2021', location: 'India',
-    summary: 'Completed secondary education with a score of 91%.',
-    details: ['Exhibited strong foundations in science and mathematics.'],
-  },
 ];
 
 export default function Experience() {
-  const [expandedId, setExpandedId] = useState(2);
-  const toggleExpand = (id) => setExpandedId(expandedId === id ? null : id);
-
-  const containerVariants = {
+  // Education distinct sequential upward entrance variants
+  const educationContainerVariants = {
     hidden: { opacity: 0 },
-    visible: { 
-      opacity: 1, 
-      transition: { 
-        staggerChildren: 0.15,
-        delayChildren: 0.1
-      } 
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.18,
+        delayChildren: 0.08,
+      },
     },
   };
 
-  const cardVariants = {
-    hidden: { opacity: 0, x: -40, scale: 0.95 },
+  const educationCardVariants = {
+    hidden: { opacity: 0, y: 55, scale: 0.94 },
     visible: {
-      opacity: 1, x: 0, scale: 1,
-      transition: { type: 'spring', stiffness: 220, damping: 18, duration: 0.5 },
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        duration: 0.6,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    },
+  };
+
+  const badgeVariants = {
+    hidden: { opacity: 0, scale: 0.8 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      transition: { duration: 0.35, ease: 'easeOut' },
+    },
+  };
+
+  // Experience variants
+  const experienceContainerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.08,
+      },
+    },
+  };
+
+  const experienceCardVariants = {
+    hidden: { opacity: 0, y: 35, scale: 0.97 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: { duration: 0.55, ease: [0.25, 0.1, 0.25, 1] },
     },
   };
 
   return (
-    <section id="experience" className="py-20">
-      <div className="max-w-3xl mx-auto px-6">
-        <div className="text-center mb-12">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, margin: '-100px' }}
-            transition={{ duration: 0.35, ease: [0.34, 1.56, 0.64, 1] }}
-            className="text-2xl sm:text-3xl font-extrabold text-text-dark font-heading mb-3"
-          >
-            Education & Experience
-          </motion.h2>
+    <div className="space-y-4">
+      {/* Education Section */}
+      <section id="education" className="py-20">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-12 sm:mb-14">
+            <motion.h2
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.3 }}
+              transition={{ duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
+              className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-3 font-heading"
+            >
+              Education
+            </motion.h2>
+            <motion.div
+              initial={{ width: 0, opacity: 0 }}
+              whileInView={{ width: 56, opacity: 1 }}
+              viewport={{ once: false }}
+              transition={{ duration: 0.35, delay: 0.08, ease: 'easeOut' }}
+              className="h-1 bg-purple-600 mx-auto rounded-full mb-4"
+            />
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.3 }}
+              transition={{ duration: 0.3, delay: 0.12 }}
+              className="text-text-muted max-w-lg mx-auto text-xs sm:text-sm leading-relaxed"
+            >
+              My academic background and qualifications in Artificial Intelligence and Machine Learning.
+            </motion.p>
+          </div>
+
           <motion.div
-            initial={{ width: 0, opacity: 0 }}
-            whileInView={{ width: 48, opacity: 1 }}
-            viewport={{ once: false }}
-            transition={{ duration: 0.35, delay: 0.08, ease: 'easeOut' }}
-            className="h-1 bg-purple-600 mx-auto rounded-full mb-4"
-          />
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false }}
-            transition={{ duration: 0.3, delay: 0.15 }}
-            className="text-text-muted text-sm max-w-lg mx-auto"
+            variants={educationContainerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.15 }}
+            className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6"
           >
-            A timeline of my academic background and professional experience.
-          </motion.p>
-        </div>
-
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: false, amount: 0.2 }}
-          className="relative border-l-2 border-purple-200 ml-4 space-y-6 py-2"
-        >
-          {experiences.map((exp) => {
-            const isExpanded = expandedId === exp.id;
-            return (
-              <motion.div 
-                key={exp.id} 
-                variants={cardVariants}
-                className="relative pl-6 md:pl-8"
+            {educationData.map((edu, idx) => (
+              <motion.div
+                key={idx}
+                variants={educationCardVariants}
+                whileHover={{
+                  y: -6,
+                  boxShadow: '0 20px 35px -10px rgba(168, 85, 247, 0.28)',
+                  borderColor: 'rgba(168, 85, 247, 0.5)',
+                }}
+                transition={{ duration: 0.25 }}
+                className="glass-panel p-5 sm:p-6 rounded-3xl border border-purple-150/90 bg-white/80 shadow-sm flex flex-col justify-between"
               >
-                <motion.div
-                  whileHover={{ scale: 1.2, rotate: 15 }}
-                  transition={{ type: 'spring', stiffness: 400, damping: 12 }}
-                  className={`absolute -left-[13px] top-1.5 text-white p-1 rounded-full border-[3px] border-[#f3f2fa] shadow-sm ${
-                    exp.type === 'work' ? 'bg-purple-600' : 'bg-pink-500'
-                  }`}
-                >
-                  {exp.type === 'work' ? <Briefcase size={11} /> : <GraduationCap size={11} />}
-                </motion.div>
-
-                <motion.div
-                  whileHover={{ y: -4, scale: 1.01 }}
-                  transition={{ duration: 0.2 }}
-                  className="glass-panel p-4 sm:p-5 rounded-2xl shadow-sm hover:shadow-lg hover:shadow-purple-100/60 transition-shadow"
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-2">
-                    <div>
-                      <h3 className="text-base font-bold text-text-dark font-heading leading-snug">
-                        {exp.role}
-                      </h3>
-                      <span className="text-purple-600 font-semibold text-xs">
-                        {exp.company}
-                      </span>
+                <div>
+                  <div className="flex items-start justify-between gap-2 mb-3.5">
+                    <div className="w-10 h-10 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center shadow-xs">
+                      <GraduationCap size={20} />
                     </div>
+                    <motion.span
+                      variants={badgeVariants}
+                      className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 border border-purple-200"
+                    >
+                      <Award size={11} className="text-purple-600" />
+                      {edu.score}
+                    </motion.span>
+                  </div>
 
-                    <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold text-text-muted">
-                      <span className="flex items-center gap-1 bg-purple-50 px-2 py-0.5 rounded-full text-purple-700">
-                        <Calendar size={10} />
+                  <h3 className="text-sm sm:text-base font-bold text-gray-900 font-heading leading-snug mb-1.5">
+                    {edu.degree}
+                  </h3>
+
+                  <p className="text-xs font-semibold text-purple-700 mb-2.5">
+                    {edu.institution}
+                  </p>
+
+                  <p className="text-xs text-text-muted leading-relaxed mb-4">
+                    {edu.description}
+                  </p>
+                </div>
+
+                <div className="pt-3.5 border-t border-purple-100/60 flex flex-wrap items-center justify-between text-[11px] font-medium text-text-muted gap-2">
+                  <motion.span
+                    variants={badgeVariants}
+                    className="flex items-center gap-1.5 bg-white/80 px-2 py-0.5 rounded-md border border-purple-100/60"
+                  >
+                    <Calendar size={11} className="text-purple-600" />
+                    {edu.duration}
+                  </motion.span>
+                  <motion.span
+                    variants={badgeVariants}
+                    className="flex items-center gap-1.5 bg-white/80 px-2 py-0.5 rounded-md border border-purple-100/60"
+                  >
+                    <MapPin size={11} className="text-purple-600" />
+                    {edu.location}
+                  </motion.span>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Experience Section */}
+      <section id="experience" className="py-20 bg-white/30">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-12 sm:mb-14">
+            <motion.h2
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.3 }}
+              transition={{ duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
+              className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-3 font-heading"
+            >
+              Work Experience
+            </motion.h2>
+            <motion.div
+              initial={{ width: 0, opacity: 0 }}
+              whileInView={{ width: 56, opacity: 1 }}
+              viewport={{ once: false }}
+              transition={{ duration: 0.35, delay: 0.08, ease: 'easeOut' }}
+              className="h-1 bg-purple-600 mx-auto rounded-full mb-4"
+            />
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.3 }}
+              transition={{ duration: 0.3, delay: 0.12 }}
+              className="text-text-muted max-w-lg mx-auto text-xs sm:text-sm leading-relaxed"
+            >
+              Hands-on internship roles and real-world project contributions in AI/ML and software systems.
+            </motion.p>
+          </div>
+
+          <motion.div
+            variants={experienceContainerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.15 }}
+            className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"
+          >
+            {experienceData.map((exp, idx) => (
+              <motion.div
+                key={idx}
+                variants={experienceCardVariants}
+                whileHover={{
+                  y: -4,
+                  boxShadow: '0 16px 30px -10px rgba(168, 85, 247, 0.22)',
+                  borderColor: 'rgba(168, 85, 247, 0.45)',
+                }}
+                transition={{ duration: 0.25 }}
+                className="glass-panel p-5 sm:p-6 rounded-3xl border border-purple-150/90 bg-white/80 shadow-sm flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3 mb-3.5">
+                    <div className="w-10 h-10 rounded-2xl bg-purple-600 text-white flex items-center justify-center shadow-xs">
+                      <Briefcase size={18} />
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+                      <span className="flex items-center gap-1 bg-purple-50 text-purple-700 px-2.5 py-0.5 rounded-full border border-purple-150">
+                        <Calendar size={11} />
                         {exp.duration}
                       </span>
-                      <span className="flex items-center gap-1 bg-purple-50 px-2 py-0.5 rounded-full text-purple-700">
-                        <MapPin size={10} />
+                      <span className="flex items-center gap-1 bg-purple-50 text-purple-700 px-2.5 py-0.5 rounded-full border border-purple-150">
+                        <MapPin size={11} />
                         {exp.location}
                       </span>
                     </div>
                   </div>
 
-                  <p className="text-text-muted text-xs leading-relaxed mb-2.5">
-                    {exp.summary}
+                  <h3 className="text-base sm:text-lg font-bold text-gray-900 font-heading mb-1">
+                    {exp.role}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm font-semibold text-purple-700 mb-3">
+                    {exp.company}
                   </p>
 
-                  <motion.button
-                    onClick={() => toggleExpand(exp.id)}
-                    whileTap={{ scale: 0.94 }}
-                    className="flex items-center gap-1 text-xs font-bold text-purple-600 hover:text-purple-700 hover:underline transition-colors focus:outline-none"
-                  >
-                    {isExpanded ? (
-                      <>
-                        Show Less
-                        <motion.span animate={{ y: [0, -2, 0] }} transition={{ duration: 0.6, repeat: Infinity }}>
-                          <ChevronUp size={13} />
-                        </motion.span>
-                      </>
-                    ) : (
-                      <>
-                        Show More
-                        <motion.span animate={{ y: [0, 2, 0] }} transition={{ duration: 0.6, repeat: Infinity }}>
-                          <ChevronDown size={13} />
-                        </motion.span>
-                      </>
-                    )}
-                  </motion.button>
+                  {exp.summary && (
+                    <p className="text-xs text-text-muted mb-3 font-medium italic">
+                      "{exp.summary}"
+                    </p>
+                  )}
 
-                  <AnimatePresence initial={false}>
-                    {isExpanded && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                        className="overflow-hidden mt-2 pt-2 border-t border-purple-100/40"
-                      >
-                        <ul className="list-disc pl-4 space-y-1.5 text-text-muted text-xs leading-relaxed">
-                          {exp.details.map((detail, index) => (
-                            <motion.li
-                              key={index}
-                              initial={{ opacity: 0, x: -10 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{ duration: 0.2, delay: index * 0.05 }}
-                              className="marker:text-purple-600"
-                            >
-                              {detail}
-                            </motion.li>
-                          ))}
-                        </ul>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
+                  <div className="space-y-2">
+                    {exp.responsibilities.map((resp, rIdx) => (
+                      <div key={rIdx} className="flex items-start gap-2 text-xs text-text-muted leading-relaxed">
+                        <CheckCircle2 size={13} className="text-purple-600 shrink-0 mt-0.5" />
+                        <span>{resp}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-4 mt-5 border-t border-purple-100/60 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-purple-600" />
+                  <span className="text-[11px] font-medium text-text-muted">
+                    Verified Internship Experience
+                  </span>
+                </div>
               </motion.div>
-            );
-          })}
-        </motion.div>
-      </div>
-    </section>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+    </div>
   );
 }
